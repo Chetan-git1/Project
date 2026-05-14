@@ -1,0 +1,77 @@
+-- Core KPI measures for the Telecom Churn & Revenue dashboard.
+
+Customers =
+DISTINCTCOUNT ( FactCustomerSnapshot[customer_id] )
+
+Churned Customers =
+SUM ( FactCustomerSnapshot[is_churned] )
+
+Active Customers =
+[Customers] - [Churned Customers]
+
+Churn Rate =
+DIVIDE ( [Churned Customers], [Customers] )
+
+Monthly Recurring Revenue =
+SUM ( FactCustomerSnapshot[mrr] )
+
+ARPU =
+DIVIDE ( [Monthly Recurring Revenue], [Customers] )
+
+Average Tenure Months =
+AVERAGE ( FactCustomerSnapshot[tenure_months] )
+
+Average Satisfaction =
+AVERAGE ( FactCustomerSnapshot[satisfaction_score] )
+
+Average Support Tickets =
+AVERAGE ( FactCustomerSnapshot[support_tickets] )
+
+Average Network Incidents =
+AVERAGE ( FactCustomerSnapshot[network_incidents] )
+
+Average Dropped Calls =
+AVERAGE ( FactCustomerSnapshot[dropped_calls] )
+
+Estimated CLV =
+SUM ( FactCustomerSnapshot[estimated_clv] )
+
+High Risk Customers =
+CALCULATE (
+    [Customers],
+    FactCustomerSnapshot[risk_band] IN { "High", "Critical" }
+)
+
+High Risk Active Customers =
+CALCULATE (
+    [Customers],
+    FactCustomerSnapshot[risk_band] IN { "High", "Critical" },
+    FactCustomerSnapshot[is_churned] = 0
+)
+
+MRR at Churn Risk =
+CALCULATE (
+    [Monthly Recurring Revenue],
+    FactCustomerSnapshot[risk_band] IN { "High", "Critical" },
+    FactCustomerSnapshot[is_churned] = 0
+)
+
+Churned MRR =
+CALCULATE (
+    [Monthly Recurring Revenue],
+    FactCustomerSnapshot[is_churned] = 1
+)
+
+Support Ticket Rate =
+DIVIDE ( SUM ( FactCustomerSnapshot[support_tickets] ), [Customers] )
+
+Network Incident Rate =
+DIVIDE ( SUM ( FactCustomerSnapshot[network_incidents] ), [Customers] )
+
+Retention Priority Customers =
+CALCULATE (
+    [Customers],
+    FactCustomerSnapshot[is_churned] = 0,
+    FactCustomerSnapshot[risk_score] >= 50,
+    FactCustomerSnapshot[mrr] >= 70
+)

@@ -1,0 +1,2 @@
+customers,churned_customers,churn_rate,mrr,arpu,average_tenure_months,average_satisfaction,average_support_tickets,high_risk_customers
+350,65,0.1857,29441.98,84.1199,34.4086,6.6029,1.5286,68
