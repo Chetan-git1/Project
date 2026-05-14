@@ -1,0 +1,6 @@
+region,customers,churned_customers,mrr,arpu,avg_tenure,avg_satisfaction,avg_support_tickets,avg_network_incidents,churn_rate
+West,89,20,7365.14,82.7544,31.9888,6.573,1.4607,1.4157,0.2247
+Southeast,74,16,6358.65,85.9277,35.3919,6.4324,1.6486,1.3649,0.2162
+Northeast,75,14,6307.45,84.0993,35.3733,6.64,1.56,1.2267,0.1867
+Midwest,54,10,4510.86,83.5344,38.4815,6.5556,1.6296,1.3519,0.1852
+Southwest,58,5,4899.88,84.4807,31.8276,6.8621,1.3448,1.3966,0.0862

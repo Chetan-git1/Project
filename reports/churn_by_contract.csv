@@ -1,0 +1,4 @@
+contract,customers,churned_customers,mrr,arpu,avg_tenure,avg_satisfaction,avg_support_tickets,avg_network_incidents,churn_rate
+Month-to-month,184,58,15419.62,83.8023,31.0652,6.5598,1.5978,1.3207,0.3152
+Two year,77,4,6405.52,83.1886,48.1948,6.5325,1.3506,1.3377,0.0519
+One year,89,3,7616.84,85.5825,29.3933,6.7528,1.5393,1.427,0.0337

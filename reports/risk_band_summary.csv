@@ -1,0 +1,5 @@
+risk_band,customers,churned_customers,mrr,arpu,avg_tenure,avg_satisfaction,avg_support_tickets,avg_network_incidents,churn_rate
+Critical,14,8,1270.96,90.7829,32.9286,3.5714,3.9286,2.7143,0.5714
+High,54,22,4706.03,87.1487,31.8704,4.7593,2.5741,1.9815,0.4074
+Medium,151,31,12510.48,82.8509,32.4305,6.9735,1.3311,1.1788,0.2053
+Low,131,4,10954.51,83.6222,37.8931,7.2595,1.0687,1.145,0.0305
